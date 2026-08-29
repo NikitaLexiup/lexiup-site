@@ -46,10 +46,51 @@ a { color: var(--accent); }
     margin: 24px 0;
 }
 footer { margin-top: 48px; color: var(--muted); font-size: 14px; }
+
+/* Language switcher. Sits above everything, small enough not to compete
+   with the title, big enough to be tapped with a thumb. */
+.langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+}
+.langs button {
+    font: inherit;
+    font-size: 14px;
+    line-height: 1;
+    padding: 8px 12px;
+    color: var(--text);
+    background: var(--card);
+    border: 2px solid var(--outline);
+    border-radius: 999px;
+    cursor: pointer;
+}
+.langs button[aria-current="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #12210a;
+}
+
+/* Only the chosen language is rendered. English carries the class in the
+   markup itself, so with JavaScript off the page is still readable. */
+section[data-lang] { display: none; }
+section[data-lang].active { display: block; }
 </style>
 </head>
 <body>
 <main>
+
+<nav class="langs" id="langs" aria-label="Language">
+<button type="button" data-set="en" aria-current="true">English</button>
+<button type="button" data-set="uk">Українська</button>
+<button type="button" data-set="ru">Русский</button>
+<button type="button" data-set="fr">Français</button>
+<button type="button" data-set="pl">Polski</button>
+</nav>
+
+<!-- ENGLISH -->
+<section data-lang="en" lang="en" class="active">
 
 <h1>Privacy Policy</h1>
 <div class="updated">PUUF Wortkarten &middot; Last updated: 25 August 2026</div>
@@ -163,9 +204,552 @@ will be announced in the app.
 </p>
 
 <footer>
-PUUF Wortkarten &middot; <a href="/puuf/terms/">Terms of Use</a> &middot;
+PUUF Wortkarten &middot;
+<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a> &middot;
 <a href="mailto:inikita86@ukr.net">inikita86@ukr.net</a>
 </footer>
+
+</section>
+
+<!-- УКРАЇНСЬКА -->
+<section data-lang="uk" lang="uk">
+
+<h1>Політика конфіденційності</h1>
+<div class="updated">PUUF Wortkarten &middot; Оновлено: 25 серпня 2026</div>
+
+<div class="box">
+<strong>Коротко.</strong> У PUUF немає ані акаунтів, ані власних серверів. Твій
+прогрес живе на пристрої і, якщо ти користуєшся iCloud, у твоєму власному
+обліковому записі Apple. Ми його не бачимо. Єдині дані, що залишають пристрій,
+ідуть до Apple, до Google (реклама у безкоштовній версії) та до RevenueCat (щоб
+знати стан підписки).
+</div>
+
+<h2>Хто відповідальний</h2>
+<p>
+PUUF Wortkarten розробляє Микита Іванов, незалежний розробник. З будь-яким
+питанням щодо цієї політики пиши на
+<a href="mailto:inikita86@ukr.net">inikita86@ukr.net</a>.
+</p>
+
+<h2>Що залишається на пристрої</h2>
+<p>
+Усе, що ти робиш у застосунку - які слова вивчено, серія днів, статистика,
+налаштування і пройдені уроки граматики - зберігається на самому пристрої. База
+слів лежить усередині застосунку; перегляд картки не надсилає жодного запиту.
+</p>
+
+<h2>iCloud</h2>
+<p>
+Щоб прогрес пережив зміну телефона, застосунок дублює його у сховище
+«ключ-значення» iCloud під твоїм власним обліковим записом Apple. Це можливість
+iOS: дані зберігає Apple від твого імені, ми не маємо до них доступу і не
+тримаємо копії. Вимкнення iCloud для PUUF у налаштуваннях системи одразу це
+припиняє. Синхронізується невеликий запис - ідентифікатори вивчених слів,
+лічильники та налаштування, без імен, пошти й контактів.
+</p>
+
+<h2>Реклама у безкоштовній версії</h2>
+<p>
+Безкоштовна версія показує рекламу між картками та перед повторенням. Її показує
+Google AdMob, який для цього обробляє:
+</p>
+<ul>
+<li>рекламний ідентифікатор пристрою, якщо ти дозволив відстеження;</li>
+<li>технічні дані про пристрій і застосунок;</li>
+<li>твою IP-адресу, з якої визначається приблизний регіон;</li>
+<li>те, як ти взаємодіяв з рекламою.</li>
+</ul>
+<p>
+Перед першою рекламою iOS питає, чи можна відстежувати тебе у застосунках і на
+сайтах інших компаній. Якщо відмовишся, реклама залишиться, але не буде
+персоналізованою. У ЄЕЗ, Великій Британії та Швейцарії показується окрема форма
+згоди від Google User Messaging Platform; її можна відкрити знову з налаштувань
+застосунку й будь-коли змінити рішення.
+</p>
+<p>
+Google виступає незалежним контролером цих даних. Його власна політика -
+<a href="https://policies.google.com/technologies/partner-sites">policies.google.com</a>.
+</p>
+<p>
+Підписка прибирає рекламу повністю, а разом з нею і цю обробку.
+</p>
+
+<h2>Підписки</h2>
+<p>
+Платежі проводить Apple. Ми ніколи не бачимо ні твоєї картки, ні платіжної
+адреси, ні облікового запису Apple.
+</p>
+<p>
+Щоб знати, чи активна підписка, застосунок використовує RevenueCat - сервіс,
+який перевіряє чеки Apple. Він отримує ідентифікатор, згенерований для твоєї
+установки, саму покупку та базові дані пристрою: країну і версію системи. Імені
+та пошти він не отримує. Політика RevenueCat -
+<a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.
+</p>
+
+<h2>Сповіщення</h2>
+<p>
+Нагадування планує сам застосунок на пристрої. Сервера push немає: щоб нагадати,
+нікуди нічого не надсилається. Нагадування можна вимкнути у застосунку або в
+налаштуваннях системи.
+</p>
+
+<h2>Чого ми не робимо</h2>
+<ul>
+<li>Не просимо реєструватися і не збираємо ім'я чи пошту.</li>
+<li>Не ведемо власної аналітики і не вбудовуємо сторонніх аналітичних SDK.</li>
+<li>Не продаємо дані, бо їх у нас немає.</li>
+</ul>
+
+<h2>Діти</h2>
+<p>
+Застосунок не призначений для дітей молодших за 13 років і свідомо не збирає
+їхніх даних. Оскільки реєстрації немає, ми не можемо перевірити вік; батьки, які
+вважають, що дані їхньої дитини потрапили до нас, можуть написати на адресу вище.
+</p>
+
+<h2>Твій вибір</h2>
+<ul>
+<li>Відмовити у відстеженні або відкликати дозвіл у налаштуваннях iOS: «Конфіденційність і безпека» &rarr; «Відстеження».</li>
+<li>Знову відкрити форму згоди на рекламу з налаштувань застосунку, де вона застосовується.</li>
+<li>Вимкнути синхронізацію з iCloud для PUUF у налаштуваннях системи.</li>
+<li>Видалити застосунок - разом з ним зникає все, що зберігалося на пристрої. Те, що тримають Apple і Google, регулюється їхніми політиками.</li>
+</ul>
+
+<h2>Зміни</h2>
+<p>
+Якщо політика зміниться, разом з нею зміниться дата вгорі. Про суттєві зміни
+повідомимо у застосунку.
+</p>
+
+<footer>
+PUUF Wortkarten &middot;
+<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Умови використання</a> &middot;
+<a href="mailto:inikita86@ukr.net">inikita86@ukr.net</a>
+</footer>
+
+</section>
+
+<!-- РУССКИЙ -->
+<section data-lang="ru" lang="ru">
+
+<h1>Политика конфиденциальности</h1>
+<div class="updated">PUUF Wortkarten &middot; Обновлено: 25 августа 2026</div>
+
+<div class="box">
+<strong>Коротко.</strong> У PUUF нет ни аккаунтов, ни своих серверов. Твой
+прогресс живёт на устройстве и, если ты пользуешься iCloud, в твоей собственной
+учётной записи Apple. Мы его не видим. Единственные данные, покидающие
+устройство, уходят к Apple, к Google (реклама в бесплатной версии) и к
+RevenueCat (чтобы знать состояние подписки).
+</div>
+
+<h2>Кто отвечает</h2>
+<p>
+PUUF Wortkarten разрабатывает Никита Иванов, независимый разработчик. С любым
+вопросом об этой политике пиши на
+<a href="mailto:inikita86@ukr.net">inikita86@ukr.net</a>.
+</p>
+
+<h2>Что остаётся на устройстве</h2>
+<p>
+Всё, что ты делаешь в приложении - какие слова выучены, серия дней, статистика,
+настройки и пройденные уроки грамматики - хранится на самом устройстве. База
+слов лежит внутри приложения; просмотр карточки не отправляет никаких запросов.
+</p>
+
+<h2>iCloud</h2>
+<p>
+Чтобы прогресс пережил смену телефона, приложение дублирует его в хранилище
+«ключ-значение» iCloud под твоей собственной учётной записью Apple. Это
+возможность iOS: данные хранит Apple от твоего имени, у нас нет к ним доступа и
+нет копии. Выключение iCloud для PUUF в системных настройках сразу это
+прекращает. Синхронизируется небольшая запись - идентификаторы выученных слов,
+счётчики и настройки, без имён, почты и контактов.
+</p>
+
+<h2>Реклама в бесплатной версии</h2>
+<p>
+Бесплатная версия показывает рекламу между карточками и перед повторением. Её
+показывает Google AdMob, который для этого обрабатывает:
+</p>
+<ul>
+<li>рекламный идентификатор устройства, если ты разрешил отслеживание;</li>
+<li>технические данные об устройстве и приложении;</li>
+<li>твой IP-адрес, по которому определяется приблизительный регион;</li>
+<li>то, как ты взаимодействовал с рекламой.</li>
+</ul>
+<p>
+Перед первой рекламой iOS спрашивает, можно ли отслеживать тебя в приложениях и
+на сайтах других компаний. Если откажешься, реклама останется, но не будет
+персонализированной. В ЕЭЗ, Великобритании и Швейцарии показывается отдельная
+форма согласия от Google User Messaging Platform; её можно открыть снова из
+настроек приложения и в любой момент передумать.
+</p>
+<p>
+Google выступает независимым контролёром этих данных. Его собственная политика -
+<a href="https://policies.google.com/technologies/partner-sites">policies.google.com</a>.
+</p>
+<p>
+Подписка убирает рекламу полностью, а вместе с ней и эту обработку.
+</p>
+
+<h2>Подписки</h2>
+<p>
+Платежи проводит Apple. Мы никогда не видим ни твоей карты, ни платёжного
+адреса, ни учётной записи Apple.
+</p>
+<p>
+Чтобы знать, активна ли подписка, приложение использует RevenueCat - сервис,
+который проверяет чеки Apple. Он получает идентификатор, созданный для твоей
+установки, саму покупку и базовые данные устройства: страну и версию системы.
+Имени и почты он не получает. Политика RevenueCat -
+<a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.
+</p>
+
+<h2>Уведомления</h2>
+<p>
+Напоминания планирует само приложение на устройстве. Push-сервера нет: чтобы
+напомнить, никуда ничего не отправляется. Напоминания можно выключить в
+приложении или в системных настройках.
+</p>
+
+<h2>Чего мы не делаем</h2>
+<ul>
+<li>Не просим регистрироваться и не собираем имя или почту.</li>
+<li>Не ведём собственной аналитики и не встраиваем сторонних аналитических SDK.</li>
+<li>Не продаём данные, потому что их у нас нет.</li>
+</ul>
+
+<h2>Дети</h2>
+<p>
+Приложение не предназначено для детей младше 13 лет и сознательно не собирает их
+данных. Поскольку регистрации нет, мы не можем проверить возраст; родители,
+считающие, что данные их ребёнка попали к нам, могут написать на адрес выше.
+</p>
+
+<h2>Твой выбор</h2>
+<ul>
+<li>Отказать в отслеживании или отозвать разрешение в настройках iOS: «Конфиденциальность и безопасность» &rarr; «Отслеживание».</li>
+<li>Снова открыть форму согласия на рекламу из настроек приложения, где она применяется.</li>
+<li>Выключить синхронизацию с iCloud для PUUF в системных настройках.</li>
+<li>Удалить приложение - вместе с ним исчезает всё, что хранилось на устройстве. То, что держат Apple и Google, регулируется их политиками.</li>
+</ul>
+
+<h2>Изменения</h2>
+<p>
+Если политика изменится, вместе с ней изменится дата вверху. О существенных
+изменениях сообщим в приложении.
+</p>
+
+<footer>
+PUUF Wortkarten &middot;
+<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Условия использования</a> &middot;
+<a href="mailto:inikita86@ukr.net">inikita86@ukr.net</a>
+</footer>
+
+</section>
+
+<!-- FRANÇAIS -->
+<section data-lang="fr" lang="fr">
+
+<h1>Politique de confidentialité</h1>
+<div class="updated">PUUF Wortkarten &middot; Mise à jour : 25 août 2026</div>
+
+<div class="box">
+<strong>En bref.</strong> PUUF n'a ni comptes ni serveurs à lui. Ta progression
+reste sur ton appareil et, si tu utilises iCloud, dans ton propre compte Apple.
+Nous ne la voyons jamais. Les seules données qui quittent l'appareil vont à
+Apple, à Google (la publicité dans la version gratuite) et à RevenueCat (pour
+savoir où en est ton abonnement).
+</div>
+
+<h2>Qui est responsable</h2>
+<p>
+PUUF Wortkarten est développé par Mykyta Ivanov, développeur indépendant. Pour
+toute question sur cette politique, écris à
+<a href="mailto:inikita86@ukr.net">inikita86@ukr.net</a>.
+</p>
+
+<h2>Ce qui reste sur ton appareil</h2>
+<p>
+Tout ce que tu fais dans l'app - les mots appris, ta série de jours, tes
+statistiques, tes réglages et les leçons de grammaire terminées - est conservé
+sur l'appareil lui-même. La base de mots est livrée dans l'app ; regarder une
+carte n'envoie aucune requête.
+</p>
+
+<h2>iCloud</h2>
+<p>
+Pour que la progression survive à un changement de téléphone, l'app la recopie
+dans le stockage clé-valeur d'iCloud, sous ton propre compte Apple. C'est une
+fonction d'iOS : les données sont conservées par Apple pour ton compte, nous n'y
+avons pas accès et n'en gardons aucune copie. Désactiver iCloud pour PUUF dans
+les réglages système arrête cela immédiatement. Ce qui est synchronisé tient en
+peu de choses - identifiants des mots appris, compteurs et réglages, sans nom,
+sans e-mail, sans contacts.
+</p>
+
+<h2>La publicité dans la version gratuite</h2>
+<p>
+La version gratuite affiche des publicités entre les cartes et avant les
+révisions. Elles sont servies par Google AdMob, qui traite pour cela :
+</p>
+<ul>
+<li>l'identifiant publicitaire de ton appareil, si tu as autorisé le suivi ;</li>
+<li>des données techniques sur l'appareil et l'app ;</li>
+<li>ton adresse IP, dont on déduit une région approximative ;</li>
+<li>la façon dont tu as interagi avec la publicité.</li>
+</ul>
+<p>
+Avant la première publicité, iOS demande si l'app peut te suivre dans les apps et
+sur les sites d'autres sociétés. Si tu refuses, les publicités restent mais ne
+sont pas personnalisées. Dans l'EEE, au Royaume-Uni et en Suisse, un formulaire
+de consentement distinct s'affiche, fourni par Google User Messaging Platform ;
+tu peux le rouvrir depuis les réglages de l'app et changer d'avis à tout moment.
+</p>
+<p>
+Google agit comme responsable de traitement indépendant pour ces données. Sa
+propre politique se trouve sur
+<a href="https://policies.google.com/technologies/partner-sites">policies.google.com</a>.
+</p>
+<p>
+Un abonnement supprime la publicité entièrement, et ce traitement avec elle.
+</p>
+
+<h2>Abonnements</h2>
+<p>
+Les paiements sont gérés par Apple. Nous ne voyons jamais ta carte, ton adresse
+de facturation ni ton compte Apple.
+</p>
+<p>
+Pour savoir si ton abonnement est actif, l'app utilise RevenueCat, un service qui
+valide les reçus d'achat d'Apple. Il reçoit un identifiant généré pour ton
+installation, l'achat lui-même et des données de base sur l'appareil, comme le
+pays et la version du système. Il ne reçoit ni ton nom ni ton e-mail. La
+politique de RevenueCat est sur
+<a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.
+</p>
+
+<h2>Notifications</h2>
+<p>
+Les rappels sont programmés par l'app sur l'appareil lui-même. Il n'y a pas de
+serveur push : rien de tes habitudes n'est envoyé où que ce soit pour te
+rappeler quelque chose. Tu peux couper les rappels dans l'app ou dans les
+réglages système.
+</p>
+
+<h2>Ce que nous ne faisons pas</h2>
+<ul>
+<li>Nous ne demandons pas d'inscription et ne collectons ni nom ni e-mail.</li>
+<li>Nous n'avons aucune analytique à nous et aucun SDK d'analytique tiers.</li>
+<li>Nous ne vendons pas de données, puisque nous n'en détenons aucune.</li>
+</ul>
+
+<h2>Enfants</h2>
+<p>
+L'app ne s'adresse pas aux enfants de moins de 13 ans et ne collecte pas
+sciemment leurs données. Comme il n'y a pas d'inscription, nous ne pouvons pas
+vérifier l'âge ; un parent qui pense que les données de son enfant nous sont
+parvenues peut écrire à l'adresse ci-dessus.
+</p>
+
+<h2>Tes choix</h2>
+<ul>
+<li>Refuser le suivi ou retirer l'autorisation dans les réglages iOS : « Confidentialité et sécurité » &rarr; « Suivi ».</li>
+<li>Rouvrir le formulaire de consentement publicitaire depuis les réglages de l'app, là où il s'applique.</li>
+<li>Désactiver la synchronisation iCloud pour PUUF dans les réglages système.</li>
+<li>Supprimer l'app - avec elle disparaît tout ce qui était stocké sur l'appareil. Ce que détiennent Apple et Google relève de leurs propres politiques.</li>
+</ul>
+
+<h2>Modifications</h2>
+<p>
+Si cette politique change, la date en haut change avec elle. Les changements
+importants seront annoncés dans l'app.
+</p>
+
+<footer>
+PUUF Wortkarten &middot;
+<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Conditions d'utilisation</a> &middot;
+<a href="mailto:inikita86@ukr.net">inikita86@ukr.net</a>
+</footer>
+
+</section>
+
+<!-- POLSKI -->
+<section data-lang="pl" lang="pl">
+
+<h1>Polityka prywatności</h1>
+<div class="updated">PUUF Wortkarten &middot; Aktualizacja: 25 sierpnia 2026</div>
+
+<div class="box">
+<strong>W skrócie.</strong> PUUF nie ma ani kont, ani własnych serwerów. Twoje
+postępy zostają na urządzeniu, a jeśli korzystasz z iCloud - na twoim własnym
+koncie Apple. Nigdy ich nie widzimy. Jedyne dane, które opuszczają urządzenie,
+trafiają do Apple, do Google (reklamy w wersji darmowej) i do RevenueCat (żeby
+wiedzieć, czy subskrypcja jest aktywna).
+</div>
+
+<h2>Kto odpowiada</h2>
+<p>
+PUUF Wortkarten tworzy Mykyta Ivanov, niezależny deweloper. W każdej sprawie
+dotyczącej tej polityki pisz na
+<a href="mailto:inikita86@ukr.net">inikita86@ukr.net</a>.
+</p>
+
+<h2>Co zostaje na urządzeniu</h2>
+<p>
+Wszystko, co robisz w aplikacji - które słowa poznałeś, seria dni, statystyki,
+ustawienia i ukończone lekcje gramatyki - jest przechowywane na samym
+urządzeniu. Baza słów jest w środku aplikacji; obejrzenie karty nie wysyła
+żadnego zapytania.
+</p>
+
+<h2>iCloud</h2>
+<p>
+Żeby postępy przetrwały zmianę telefonu, aplikacja kopiuje je do magazynu
+klucz-wartość w iCloud, na twoim własnym koncie Apple. To funkcja iOS: dane
+przechowuje Apple w twoim imieniu, my nie mamy do nich dostępu ani ich kopii.
+Wyłączenie iCloud dla PUUF w ustawieniach systemu natychmiast to przerywa.
+Synchronizowany jest niewielki zapis - identyfikatory poznanych słów, liczniki i
+ustawienia, bez imion, adresów e-mail i kontaktów.
+</p>
+
+<h2>Reklamy w wersji darmowej</h2>
+<p>
+Wersja darmowa pokazuje reklamy między kartami i przed powtórkami. Wyświetla je
+Google AdMob, który w tym celu przetwarza:
+</p>
+<ul>
+<li>identyfikator reklamowy urządzenia, jeśli zgodziłeś się na śledzenie;</li>
+<li>dane techniczne o urządzeniu i aplikacji;</li>
+<li>twój adres IP, z którego wynika przybliżony region;</li>
+<li>to, jak zareagowałeś na reklamę.</li>
+</ul>
+<p>
+Przed pierwszą reklamą iOS pyta, czy aplikacja może śledzić cię w aplikacjach i
+na stronach innych firm. Jeśli odmówisz, reklamy nadal będą, ale nie
+spersonalizowane. W EOG, Wielkiej Brytanii i Szwajcarii wyświetla się osobny
+formularz zgody od Google User Messaging Platform; możesz otworzyć go ponownie z
+ustawień aplikacji i w każdej chwili zmienić zdanie.
+</p>
+<p>
+Google jest niezależnym administratorem tych danych. Jego własna polityka jest
+na
+<a href="https://policies.google.com/technologies/partner-sites">policies.google.com</a>.
+</p>
+<p>
+Subskrypcja usuwa reklamy całkowicie, a wraz z nimi to przetwarzanie.
+</p>
+
+<h2>Subskrypcje</h2>
+<p>
+Płatności obsługuje Apple. Nigdy nie widzimy twojej karty, adresu rozliczeniowego
+ani konta Apple.
+</p>
+<p>
+Żeby wiedzieć, czy subskrypcja jest aktywna, aplikacja korzysta z RevenueCat -
+usługi weryfikującej paragony Apple. Otrzymuje identyfikator wygenerowany dla
+twojej instalacji, sam zakup i podstawowe dane urządzenia: kraj i wersję
+systemu. Nie otrzymuje imienia ani adresu e-mail. Polityka RevenueCat jest na
+<a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.
+</p>
+
+<h2>Powiadomienia</h2>
+<p>
+Przypomnienia planuje sama aplikacja na urządzeniu. Nie ma serwera push: żeby ci
+przypomnieć, nic nigdzie nie jest wysyłane. Przypomnienia możesz wyłączyć w
+aplikacji albo w ustawieniach systemu.
+</p>
+
+<h2>Czego nie robimy</h2>
+<ul>
+<li>Nie prosimy o rejestrację i nie zbieramy imienia ani adresu e-mail.</li>
+<li>Nie prowadzimy własnej analityki i nie wbudowujemy zewnętrznych SDK analitycznych.</li>
+<li>Nie sprzedajemy danych, bo żadnych nie mamy.</li>
+</ul>
+
+<h2>Dzieci</h2>
+<p>
+Aplikacja nie jest przeznaczona dla dzieci poniżej 13 roku życia i świadomie nie
+zbiera ich danych. Ponieważ nie ma rejestracji, nie możemy zweryfikować wieku;
+rodzic, który sądzi, że dane jego dziecka do nas trafiły, może napisać na adres
+powyżej.
+</p>
+
+<h2>Twoje wybory</h2>
+<ul>
+<li>Odmówić śledzenia albo cofnąć zgodę w ustawieniach iOS: „Prywatność i bezpieczeństwo" &rarr; „Śledzenie".</li>
+<li>Otworzyć ponownie formularz zgody na reklamy z ustawień aplikacji, tam gdzie ma zastosowanie.</li>
+<li>Wyłączyć synchronizację z iCloud dla PUUF w ustawieniach systemu.</li>
+<li>Usunąć aplikację - razem z nią znika wszystko, co było na urządzeniu. To, co mają Apple i Google, podlega ich własnym politykom.</li>
+</ul>
+
+<h2>Zmiany</h2>
+<p>
+Jeśli ta polityka się zmieni, zmieni się z nią data na górze. O istotnych
+zmianach poinformujemy w aplikacji.
+</p>
+
+<footer>
+PUUF Wortkarten &middot;
+<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Warunki korzystania</a> &middot;
+<a href="mailto:inikita86@ukr.net">inikita86@ukr.net</a>
+</footer>
+
+</section>
+
+<script>
+(function () {
+    var CODES = ["en", "uk", "ru", "fr", "pl"];
+    var TITLES = {
+        en: "Privacy Policy - PUUF Wortkarten",
+        uk: "Політика конфіденційності - PUUF Wortkarten",
+        ru: "Политика конфиденциальности - PUUF Wortkarten",
+        fr: "Politique de confidentialité - PUUF Wortkarten",
+        pl: "Polityka prywatności - PUUF Wortkarten"
+    };
+    var KEY = "puuf-privacy-lang";
+
+    function remembered() {
+        try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    }
+
+    // The visitor's own choice wins; otherwise follow the browser, and fall
+    // back to English when it asks for a language this page does not have.
+    function initial() {
+        var saved = remembered();
+        if (saved && CODES.indexOf(saved) !== -1) return saved;
+        var wanted = navigator.languages || [navigator.language || "en"];
+        for (var i = 0; i < wanted.length; i++) {
+            var code = String(wanted[i]).slice(0, 2).toLowerCase();
+            if (CODES.indexOf(code) !== -1) return code;
+        }
+        return "en";
+    }
+
+    function show(code) {
+        CODES.forEach(function (c) {
+            var section = document.querySelector('section[data-lang="' + c + '"]');
+            var button = document.querySelector('.langs button[data-set="' + c + '"]');
+            if (section) section.classList.toggle("active", c === code);
+            if (button) button.setAttribute("aria-current", c === code ? "true" : "false");
+        });
+        document.documentElement.lang = code;
+        if (TITLES[code]) document.title = TITLES[code];
+        // A private window can refuse to store; the page must not break over it.
+        try { localStorage.setItem(KEY, code); } catch (e) {}
+    }
+
+    document.getElementById("langs").addEventListener("click", function (event) {
+        var button = event.target.closest("button[data-set]");
+        if (button) show(button.getAttribute("data-set"));
+    });
+
+    show(initial());
+}());
+</script>
 
 </main>
 </body>
