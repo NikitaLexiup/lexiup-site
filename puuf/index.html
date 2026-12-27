@@ -3,166 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PUUF Wortkarten - German words, coming soon</title>
-<meta name="description" content="A German vocabulary app with 3,000+ words and short grammar lessons. Testing is open on TestFlight.">
+<!-- PUUF lives at puufapp.com now. This page only leads there: the App Store and
+     old links still point here. /puuf/privacy/ next to it is a real page and stays. -->
+<title>PUUF - learn German and English with Puufi</title>
+<meta http-equiv="refresh" content="0; url=https://puufapp.com/">
+<link rel="canonical" href="https://puufapp.com/">
 <link rel="icon" type="image/png" href="/assets/puuf/puuf_chew_01.png">
-<link rel="apple-touch-icon" href="/assets/puuf/puuf_chew_01.png">
-
-<meta property="og:title" content="PUUF Wortkarten">
-<meta property="og:description" content="German words, soon. Testing is open on TestFlight.">
-<meta property="og:image" content="https://lexiup.space/assets/puuf/puuf_chew_01.png">
-<meta property="og:url" content="https://lexiup.space/puuf/">
-
-<style>
-@font-face {
-    font-family: "PressStart2P";
-    src: url("/assets/PressStart2P-Regular.ttf") format("truetype");
-    font-display: swap;
-}
-
-:root {
-    --bg: #f7f4ec;
-    --card: #ffffff;
-    --outline: #2b2b29;
-    --shadow: #2b2b29;
-    --text: #1a1a19;
-    --muted: #6b6b66;
-    --accent: #70bf45;
-}
-@media (prefers-color-scheme: dark) {
-    :root {
-        --bg: #17171a;
-        --card: #202024;
-        --outline: #0e0e10;
-        --shadow: #0e0e10;
-        --text: #ececee;
-        --muted: #9a9aa4;
-    }
-}
-
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 48px 20px;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    text-align: center;
-}
-
-main { max-width: 520px; width: 100%; }
-
-/* The mascot chewing his bone. Six frames swapped by script - a sprite sheet
-   would be one request fewer, but this keeps the frames editable on their own. */
-#puuf {
-    width: 168px;
-    height: 231px;
-    max-width: 60vw;
-    height: auto;
-    aspect-ratio: 168 / 231;
-    image-rendering: pixelated;
-    margin-bottom: 8px;
-}
-
-h1 {
-    font-family: "PressStart2P", monospace;
-    font-size: 20px;
-    line-height: 1.5;
-    margin: 12px 0 18px;
-    letter-spacing: 0.5px;
-}
-
-.lead {
-    font-size: 18px;
-    margin: 0 auto 32px;
-    max-width: 26em;
-}
-
-.sub {
-    color: var(--muted);
-    font-size: 15px;
-    margin: 0 auto 36px;
-    max-width: 30em;
-}
-
-/* Same plate as the app's buttons: solid outline, solid shadow, and the
-   shadow disappears while the button is pressed. */
-.cta {
-    display: inline-block;
-    font-family: "PressStart2P", monospace;
-    font-size: 13px;
-    line-height: 1.4;
-    text-decoration: none;
-    color: #ffffff;
-    background: var(--accent);
-    border: 2px solid var(--outline);
-    border-radius: 10px;
-    padding: 18px 26px;
-    box-shadow: 4px 4px 0 var(--shadow);
-    transition: transform .06s ease, box-shadow .06s ease;
-}
-.cta:active {
-    transform: translate(4px, 4px);
-    box-shadow: 0 0 0 var(--shadow);
-}
-
-footer {
-    margin-top: 44px;
-    font-size: 14px;
-    color: var(--muted);
-}
-footer a { color: var(--muted); }
-footer a:hover { color: var(--text); }
-</style>
+<script>location.replace('https://puufapp.com/');</script>
+<style>body { margin: 0; min-height: 100vh; display: grid; place-content: center; text-align: center; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }</style>
 </head>
 <body>
-<main>
-
-    <img id="puuf" src="/assets/puuf/puuf_chew_01.png" alt="Puuf, a pixel puppy, chewing a bone">
-
-    <h1>PUUF Wortkarten</h1>
-
-    <p class="lead">German words, soon.</p>
-
-    <p class="sub">
-        Over 3,000 words on flash cards and short grammar lessons.
-        Testing is open - the app runs on your iPhone through TestFlight.
-    </p>
-
-    <a class="cta" href="https://testflight.apple.com/join/razSNqGn">Join the testing</a>
-
-    <footer>
-        <a href="/puuf/privacy/">Privacy Policy</a> &middot;
-        <a href="mailto:inikita86@ukr.net">inikita86@ukr.net</a> &middot;
-        <a href="/index.html">LexiUp</a>
-    </footer>
-
-</main>
-
-<script>
-(function () {
-    var img = document.getElementById('puuf');
-    var frames = [];
-    for (var i = 1; i <= 6; i++) {
-        var src = '/assets/puuf/puuf_chew_0' + i + '.png';
-        var pre = new Image();
-        pre.src = src;          // preloaded, so the first loop does not flicker
-        frames.push(src);
-    }
-    var at = 0;
-    // Slow enough to read as chewing rather than trembling.
-    setInterval(function () {
-        at = (at + 1) % frames.length;
-        img.src = frames[at];
-    }, 140);
-})();
-</script>
-
+<p>PUUF has moved to <a href="https://puufapp.com/">puufapp.com</a></p>
+<p><a href="/puuf/privacy/">Privacy Policy</a></p>
 </body>
 </html>
